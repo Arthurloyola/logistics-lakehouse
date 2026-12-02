@@ -1,0 +1,28 @@
+name: logistics-lakehouse
+
+# Fase 0: apenas o Postgres (warehouse da camada gold + metadados do Airflow na Fase 2).
+# Serviços das próximas fases entram com `profiles`, para nunca subir tudo ao mesmo tempo.
+
+services:
+  postgres:
+    image: postgres:16.4-alpine
+    container_name: ll-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?defina POSTGRES_USER no .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}
+      POSTGRES_DB: ${POSTGRES_DB:?defina POSTGRES_DB no .env}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"   # exposto só para a máquina local
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./sql/init:/docker-entrypoint-initdb.d:ro
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pg_data:

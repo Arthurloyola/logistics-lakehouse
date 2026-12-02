@@ -1,0 +1,33 @@
+# Segredos
+.env
+*.pem
+*.key
+*.pfx
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Dados (nunca versionar datasets)
+data/
+*.csv
+*.parquet
+
+# dbt
+transform/**/target/
+transform/**/logs/
+transform/**/dbt_packages/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+
+# IDE / SO
+.vscode/
+.idea/
+.DS_Store
